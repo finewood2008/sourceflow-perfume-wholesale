@@ -18,3 +18,5 @@ data/uploads/
 dist/
 build/
 out/
+
+.vercel
