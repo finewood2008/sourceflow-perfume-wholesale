@@ -1,0 +1,21 @@
+{
+  "name": "sourceflow-perfume-wholesale",
+  "version": "0.1.0",
+  "private": true,
+  "description": "B2B perfume wholesale catalog, dropship API, and seller-store sync platform.",
+  "main": "inventory-server.js",
+  "scripts": {
+    "start": "node inventory-server.js",
+    "inventory": "node inventory-server.js",
+    "vercel-build": "node --check api/index.js && npm run check",
+    "inventory:import": "node inventory-server.js import",
+    "inventory:images": "node scripts/extract-inventory-images.js",
+    "perfume:research": "node scripts/enrich-perfume-research.js --only-missing",
+    "check": "node --check api/index.js && node --check inventory-server.js && node --check scripts/extract-inventory-images.js && node --check scripts/enrich-perfume-research.js && node --check inventory-public/inventory.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "multer": "^2.1.1",
+    "xlsx": "^0.18.5"
+  }
+}
